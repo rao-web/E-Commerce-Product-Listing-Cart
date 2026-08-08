@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STALL — Product Listing &amp; Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">BEST SHIPPING SERVICE &nbsp;·&nbsp; NEW ARRIVALS EVERY FRIDAY</div>
+
+<header>
+  <div class="wrap header-row">
+    <a href="#" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">STALL</span>
+      <span class="brand-sub">Everyday goods, honestly priced</span>
+    </a>
+
+    <form class="search-form" role="search" onsubmit="return false;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="search" name="q" placeholder="Search products…" aria-label="Search products">
+    </form>
+
+    <div class="header-actions">
+      <label class="cart-toggle-label" for="cart-toggle">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart <span class="cart-count" id="cart-count">0</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="wrap filter-bar">
+    <span class="filter-label">Filter</span>
+    <div class="select-wrap">
+      <select aria-label="Filter by category" id="category">
+        <option value="all">All categories</option>
+        <option value="men's clothing">Men's clothing</option>
+        <option value="women's clothing">Women's clothing</option>
+        <option value="jewelery">Jewelery</option>
+        <option value="electronics">Electronics</option>
+      </select>
+    </div>
+    <span class="result-count" id="result-count">Loading products…</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="products">
+  </div>
+</main>
+
+<footer>STALL — everyday goods, honestly priced &nbsp;·&nbsp; built for Live Pakistan Week 3</footer>
+
+<!-- ===== CART ===== -->
+<input type="checkbox" id="cart-toggle">
+<label for="cart-toggle" class="backdrop" aria-hidden="true"></label>
+
+<aside class="drawer" role="dialog" aria-label="Shopping cart">
+  <div class="drawer-header">
+    <h2>Your cart</h2>
+    <label for="cart-toggle" class="drawer-close" aria-label="Close cart">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </label>
+  </div>
+
+  <div class="drawer-body" id="drawer-body">
+
+    <div class="state-full" id="state-full">
+      <ul class="cart-items" id="cart-items"></ul>
+
+      <div class="drawer-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cart-total">0.00</span></div>
+        <button class="checkout-btn" id="checkout-btn">Checkout</button>
+      </div>
+    </div>
+
+    <div class="state-empty" id="state-empty">
+      <div class="empty-mark">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <h3>Your cart is empty</h3>
+      <p>Nothing here yet — browse the shelves and add something you like.</p>
+      <label for="cart-toggle" class="browse-btn" style="cursor:pointer;">Continue shopping</label>
+    </div>
+
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>

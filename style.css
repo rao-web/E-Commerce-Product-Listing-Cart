@@ -1,0 +1,568 @@
+:root{
+  --paper:#F6F4EC;
+  --paper-dim:#EEEADB;
+  --ink:#211F1B;
+  --ink-soft:#5A564C;
+  --forest:#33513F;
+  --forest-dark:#233A2C;
+  --mustard:#D9A441;
+  --rust:#B5502E;
+  --line:#D8D2BF;
+  --card:#FFFDF8;
+  --radius:2px;
+  --shadow: 0 10px 30px -12px rgba(33,31,27,0.25);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; scroll-behavior:auto !important;}
+}
+
+:focus-visible{
+  outline:2px solid var(--forest);
+  outline-offset:2px;
+}
+
+/* ---------- Layout shell ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  background:var(--forest-dark);
+  color:var(--paper);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:.04em;
+  text-align:center;
+  padding:7px 12px;
+}
+
+/* ---------- Header ---------- */
+header{
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.header-row{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  padding:20px 0;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-shrink:0;
+  text-decoration:none;
+}
+.brand-mark{
+  width:34px;height:34px;
+  background:var(--forest);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--paper);
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:16px;
+}
+.brand-name{
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.brand-sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  display:none;
+}
+@media(min-width:640px){ .brand-sub{display:inline;} }
+
+.search-form{
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:0;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:0 4px 0 14px;
+  max-width:520px;
+}
+.search-form svg{flex-shrink:0;color:var(--ink-soft);}
+.search-form input{
+  border:0;
+  background:transparent;
+  padding:11px 10px;
+  width:100%;
+  font-size:14px;
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+}
+.search-form input::placeholder{color:#948F80;}
+.search-form input:focus{outline:none;}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-left:auto;
+}
+
+.cart-toggle-label{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--forest);
+  color:var(--paper);
+  border:1px solid var(--forest);
+  padding:10px 16px;
+  border-radius:var(--radius);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease;
+}
+.cart-toggle-label:hover{background:var(--forest-dark);}
+.cart-count{
+  background:var(--mustard);
+  color:var(--ink);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  font-weight:600;
+  min-width:20px;
+  height:20px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 2px;
+}
+
+/* ---------- Filter bar ---------- */
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+  padding:16px 0 22px;
+  border-bottom:1px solid var(--line);
+}
+.filter-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.select-wrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+}
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:9px 34px 9px 14px;
+  font-size:13px;
+  font-family:'Inter',sans-serif;
+  font-weight:500;
+  color:var(--ink);
+  cursor:pointer;
+}
+.select-wrap::after{
+  content:"";
+  position:absolute;
+  right:13px;
+  width:8px;height:8px;
+  border-right:1.5px solid var(--ink-soft);
+  border-bottom:1.5px solid var(--ink-soft);
+  transform:rotate(45deg);
+  pointer-events:none;
+}
+.result-count{
+  margin-left:auto;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+}
+
+/* ---------- Product grid ---------- */
+main{padding:32px 0 80px;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:22px;
+}
+.grid-message{
+  grid-column:1/-1;
+  text-align:center;
+  padding:60px 20px;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+}
+
+.card-media{
+  position:relative;
+  background:var(--paper-dim);
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.card-media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  mix-blend-mode:multiply;
+}
+.card-tag{
+  position:absolute;
+  top:10px;left:10px;
+  background:var(--forest);
+  color:var(--paper);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 8px;
+  border-radius:1px;
+}
+.card-tag:empty{display:none;}
+
+/* ticket perforation divider — signature element */
+.perforation{
+  position:relative;
+  height:14px;
+  background:var(--card);
+}
+.perforation::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:50%;
+  transform:translateY(-50%);
+  height:0;
+  border-top:1.5px dashed var(--line);
+}
+
+.card-body{
+  padding:6px 16px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+}
+.card-title{
+  font-size:14.5px;
+  font-weight:600;
+  line-height:1.35;
+  color:var(--ink);
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:2.7em;
+}
+.card-category{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.card-footer{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:4px;
+}
+.price{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:16px;
+  font-weight:600;
+  color:var(--forest-dark);
+}
+.price::before{content:"$";font-size:11px;vertical-align:top;margin-right:1px;}
+
+.add-btn{
+  background:transparent;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  padding:8px 13px;
+  border-radius:var(--radius);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.02em;
+  transition:background .15s ease, color .15s ease;
+  white-space:nowrap;
+}
+.add-btn:hover{background:var(--ink);color:var(--paper);}
+.add-btn.added{background:var(--forest);color:var(--paper);border-color:var(--forest);}
+
+/* ---------- Cart drawer ---------- */
+#cart-toggle{position:absolute;opacity:0;pointer-events:none;}
+
+.backdrop{
+  position:fixed;inset:0;
+  background:rgba(33,31,27,0.4);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .25s ease;
+  z-index:30;
+}
+#cart-toggle:checked ~ .backdrop{
+  opacity:1;
+  visibility:visible;
+}
+
+.drawer{
+  position:fixed;
+  top:0;right:0;
+  height:100%;
+  width:min(420px, 100%);
+  background:var(--paper);
+  border-left:1px solid var(--line);
+  box-shadow:var(--shadow);
+  transform:translateX(100%);
+  transition:transform .3s ease;
+  z-index:31;
+  display:flex;
+  flex-direction:column;
+}
+#cart-toggle:checked ~ .drawer{transform:translateX(0);}
+
+.drawer-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 22px;
+  border-bottom:1px solid var(--line);
+}
+.drawer-header h2{font-size:19px;}
+.drawer-close{
+  background:none;border:0;
+  width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-soft);
+  border-radius:50%;
+}
+.drawer-close:hover{background:var(--paper-dim);color:var(--ink);}
+
+.drawer-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+
+/* Real cart state, driven by JS toggling classes on #drawer-body */
+.state-full{display:none;flex-direction:column;flex:1;}
+.state-empty{display:none;}
+#drawer-body.has-items .state-full{display:flex;}
+#drawer-body.is-empty .state-empty{display:flex;}
+
+.cart-items{
+  list-style:none;
+  margin:0;padding:18px 22px;
+  display:flex;flex-direction:column;
+  gap:16px;
+}
+.cart-item{
+  display:grid;
+  grid-template-columns:56px 1fr auto;
+  gap:12px;
+  align-items:start;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.cart-item:last-child{border-bottom:0;padding-bottom:0;}
+.cart-thumb{
+  width:56px;height:56px;
+  background:var(--paper-dim);
+  border-radius:var(--radius);
+  overflow:hidden;
+  flex-shrink:0;
+}
+.cart-thumb img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;}
+.cart-info h3{
+  font-family:'Inter',sans-serif;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.3;
+}
+.cart-info .cart-cat{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-top:2px;
+}
+.qty-row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:9px;
+}
+.qty-btn{
+  width:22px;height:22px;
+  border:1px solid var(--line);
+  background:var(--card);
+  border-radius:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+  color:var(--ink);
+  line-height:1;
+}
+.qty-btn:hover{border-color:var(--ink);}
+.qty-value{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  min-width:14px;
+  text-align:center;
+}
+.cart-line-total{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:14px;
+  font-weight:600;
+  color:var(--forest-dark);
+  text-align:right;
+}
+.cart-line-total::before{content:"$";font-size:10px;margin-right:1px;}
+.remove-btn{
+  display:block;
+  margin-top:8px;
+  margin-left:auto;
+  background:none;border:0;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--rust);
+  padding:2px 0;
+}
+.remove-btn:hover{text-decoration:underline;}
+
+.drawer-summary{
+  padding:18px 22px 22px;
+  border-top:1px solid var(--line);
+  background:var(--paper-dim);
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-bottom:8px;
+}
+.summary-row span:last-child::before{content:"$";font-size:11px;margin-right:1px;}
+.summary-row.total{
+  font-family:'Fraunces',serif;
+  font-size:19px;
+  font-weight:600;
+  color:var(--ink);
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+}
+.checkout-btn{
+  width:100%;
+  margin-top:16px;
+  background:var(--forest);
+  color:var(--paper);
+  border:0;
+  padding:14px;
+  border-radius:var(--radius);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.02em;
+  transition:background .15s ease;
+}
+.checkout-btn:hover{background:var(--forest-dark);}
+.checkout-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* empty state */
+.state-empty{
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 32px;
+  gap:14px;
+  flex:1;
+}
+.empty-mark{
+  width:64px;height:64px;
+  border:1.5px dashed var(--line);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-soft);
+}
+.state-empty h3{font-size:17px;}
+.state-empty p{
+  font-size:13px;
+  color:var(--ink-soft);
+  max-width:26ch;
+  line-height:1.5;
+  margin:0;
+}
+.browse-btn{
+  margin-top:6px;
+  background:transparent;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  padding:10px 20px;
+  border-radius:var(--radius);
+  font-size:13px;
+  font-weight:600;
+}
+.browse-btn:hover{background:var(--ink);color:var(--paper);}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:22px 0 40px;
+  text-align:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  letter-spacing:.04em;
+}
+
+@media (max-width:640px){
+  .header-row{flex-wrap:wrap;padding:16px 0;gap:14px;}
+  .search-form{order:3;max-width:none;flex-basis:100%;}
+  .filter-bar{gap:10px;}
+  .result-count{margin-left:0;flex-basis:100%;}
+}
